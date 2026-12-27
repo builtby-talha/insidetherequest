@@ -65,7 +65,7 @@ LEGAL_PAGES = {
             },
             {
                 "heading": "3. Essential Infrastructure",
-                "body": "If deployed behind a standard web hosting provider (such as Render or Cloudflare), that host may set strictly necessary security cookies to protect against abuse. You can block or clear cookies anytime in your browser settings without breaking this site."
+                "body": "If deployed behind a standard web hosting provider (such as PythonAnywhere or Cloudflare), that host may set strictly necessary security cookies to protect against abuse. You can block or clear cookies anytime in your browser settings without breaking this site."
             }
         ]
     }

@@ -28,7 +28,7 @@ Instead of treating a computer like a black box, users inspect each real stage�
 insidetherequest/
 ├── app.py                 # Flask server, /, /<legal>, and /api/trace routes
 ├── handlers.py            # Binary preview, tokenizer, math, search, and weather handlers
-├── requirements.txt       # Python dependencies (Flask, gunicorn)
+├── requirements.txt       # Python dependencies (Flask)
 ├── .gitignore
 ├── templates/
 │   ├── index.html         # Main interactive explorer
@@ -54,3 +54,13 @@ insidetherequest/
    python app.py
    ```
 4. Open `http://127.0.0.1:5000/` in your browser.
+
+## Free Hosting on PythonAnywhere
+
+1. Create a free Beginner account on [pythonanywhere.com](https://www.pythonanywhere.com/) (no credit card required).
+2. Open a **Bash** console and run:
+   ```bash
+   git clone https://github.com/builtby-talha/insidetherequest.git
+   pip install --user -r insidetherequest/requirements.txt
+   ```
+3. In the **Web** tab, create a new **Flask** web app and point its WSGI file to `/home/YOUR_USERNAME/insidetherequest` (`from app import app as application`), then click **Reload**.

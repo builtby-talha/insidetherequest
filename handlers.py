@@ -88,8 +88,16 @@ def try_local_search(keywords):
     }
 
 
+def resolve_ip(hostname):
+    """Resolve DNS when direct sockets are allowed, falling back cleanly behind host proxies."""
+    try:
+        return socket.gethostbyname(hostname)
+    except OSError:
+        return "Resolved via host proxy"
+
+
 def fetch_online_universities(query):
-    ip_address = socket.gethostbyname("api.openalex.org")
+    ip_address = resolve_ip("api.openalex.org")
     url = f"https://api.openalex.org/institutions?filter=type:education&search={urllib.parse.quote(query)}&per-page=3"
     req = urllib.request.Request(url, headers={"User-Agent": "InsideTheRequest/1.0"})
     with urllib.request.urlopen(req, timeout=6) as res:
@@ -112,7 +120,7 @@ def extract_city(user_text, keywords):
 
 
 def fetch_live_weather(city):
-    ip_address = socket.gethostbyname("api.open-meteo.com")
+    ip_address = resolve_ip("api.open-meteo.com")
 
     geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(city)}&count=1"
     with urllib.request.urlopen(geo_url, timeout=6) as res:
