@@ -1,5 +1,7 @@
 # Inside the Request
 
+**Live Demo:** [https://insidetherequest.pythonanywhere.com](https://insidetherequest.pythonanywhere.com)
+
 **Look beyond the answer.** Inside the Request is an interactive educational web app that shows what actually happens between typing a question and receiving a result.
 
 Instead of treating a computer like a black box, users inspect each real stage—from character encoding and word filtering to rule routing, local CPU math, dataset scoring, and live DNS + HTTP API calls.
