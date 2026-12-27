@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside the Request — See How Computers Think Through Your Question</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Bar with Bold Logo & Quick Links -->
+    <nav class="topbar">
+      <a href="/" class="brand" aria-label="Inside the Request Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#14181f"/>
+            <path d="M8.5 10.5L12.5 14L8.5 17.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14.5" y1="17.5" x2="19.5" y2="17.5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="20.5" cy="9.5" r="2.2" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Inside the Request</span>
+          <span class="brand-sub">Visual Request Inspector</span>
+        </span>
+      </a>
+    </nav>
+
+    <main class="container">
+      <!-- Editorial Hero -->
+      <header class="hero">
+        <h1>Look beyond the answer.</h1>
+        <p class="hero-tagline">
+          See how your <span class="tag-word tag-blue">plain text</span> becomes
+          <span class="tag-word tag-teal">binary data</span> and follows
+          <span class="tag-word tag-amber">real system rules</span> to reach an answer.
+        </p>
+      </header>
+
+      <!-- Input & Examples -->
+      <section class="input-section">
+        <form id="request-form" class="request-form">
+          <input
+            id="request-input"
+            type="text"
+            value="What is the weather in Istanbul?"
+            placeholder="Ask a question (e.g. Calculate 245 * 18 or Weather in Tokyo)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="trace-btn">Trace Request</button>
+        </form>
+
+        <div class="examples">
+          <span class="examples-label">Try a journey:</span>
+          <button type="button" class="example-btn" data-example="What is the weather in Istanbul?">
+            <span class="dot dot-amber"></span> Weather in Istanbul
+          </button>
+          <button type="button" class="example-btn" data-example="Calculate 245 * 18">
+            <span class="dot dot-blue"></span> Calculate 245 * 18
+          </button>
+          <button type="button" class="example-btn" data-example="Search for universities in Germany">
+            <span class="dot dot-teal"></span> Universities in Germany
+          </button>
+          <button type="button" class="example-btn" data-example="Write a poem about rain">
+            <span class="dot dot-rose"></span> Unsupported question
+          </button>
+        </div>
+      </section>
+
+      <!-- Interactive Stage Theater -->
+      <section id="theater" class="theater">
+        <div class="controls-bar">
+          <div id="step-dots" class="step-dots"></div>
+          <div class="nav-buttons">
+            <button id="prev-btn" type="button">Back</button>
+            <button id="play-btn" type="button">Play</button>
+            <button id="next-btn" type="button" class="primary">Next</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <!-- Stage Canvas -->
+        <div id="visual-stage" class="visual-stage"></div>
+
+        <!-- Explanation Panel -->
+        <div class="explanation">
+          <div id="step-meta" class="step-meta"></div>
+          <h2 id="stage-title"></h2>
+          <p id="stage-summary"></p>
+          <p id="stage-analogy" class="analogy"></p>
+        </div>
+
+        <!-- Live Journey Receipt -->
+        <div id="journey-receipt" class="receipt hidden"></div>
+      </section>
+    </main>
+
+    <!-- Honest Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span><strong>Inside the Request</strong> · Open Educational Project</span>
+        <div class="footer-links">
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/cookies" class="footer-link">Cookie Policy</a>
+          <button type="button" class="footer-link-btn" data-modal="about-modal">How to Use</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- How to Use Modal -->
+  <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="about-title">How to Use Inside the Request</h3>
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Pick or type a question:</strong> Click one of the examples (like weather, math, or search) or type your own, then press <strong>Trace Request</strong>.</p>
+        <p><strong>2. Watch it step by step:</strong> Use <strong>Play</strong>, <strong>Next</strong>, and <strong>Back</strong> to move through every stage of how a computer handles your request.</p>
+        <p><strong>3. Click to explore:</strong> Tap letters and <code>0</code>/<code>1</code> switches in Step 1, tap words in Step 2, or tap <strong>?</strong> buttons to read quick, simple definitions.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
